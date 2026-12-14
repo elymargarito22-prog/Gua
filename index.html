@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gua — Curated Totes, Stickers &amp; Cups</title>
+  <meta name="description" content="A small, hand-picked collection of tote bags, stickers and cups, curated in sky blue and lavender." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2387CEEB'/><circle cx='62' cy='40' r='22' fill='%23B497D6'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="#" class="logo" aria-label="Gua home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      Gua
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Curated goods, picked by hand</p>
+        <h1>Little things that make <em>everyday</em> softer.</h1>
+        <p class="lede">Tote bags, stickers and cups chosen for their colour, their makers and the stories behind them. A small collection, refreshed each season.</p>
+        <div class="hero-actions">
+          <a href="#shop" class="btn btn-primary">Browse the collection</a>
+          <a href="#about" class="btn btn-ghost">Meet the curator</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="blob blob-sky"></div>
+        <div class="blob blob-lav"></div>
+        <svg class="hero-tote" viewBox="0 0 200 220">
+          <path d="M65 70 C65 25, 135 25, 135 70" fill="none" stroke="#5B4B8A" stroke-width="8" stroke-linecap="round"/>
+          <rect x="35" y="65" width="130" height="140" rx="14" fill="#FFFFFF"/>
+          <circle cx="100" cy="130" r="34" fill="#87CEEB"/>
+          <circle cx="116" cy="118" r="20" fill="#B497D6"/>
+        </svg>
+        <svg class="hero-cup" viewBox="0 0 140 160">
+          <path d="M20 30 H110 L100 140 Q98 150 88 150 H42 Q32 150 30 140 Z" fill="#E6DDF5"/>
+          <path d="M108 55 Q135 55 132 82 Q129 105 102 105" fill="none" stroke="#E6DDF5" stroke-width="10"/>
+          <path d="M26 70 H104" stroke="#87CEEB" stroke-width="10"/>
+        </svg>
+        <div class="hero-sticker">✿</div>
+      </div>
+    </section>
+
+    <section id="shop" class="shop">
+      <div class="section-head">
+        <h2>The collection</h2>
+        <div class="filters" role="tablist" aria-label="Filter products">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="tote" role="tab" aria-selected="false">Tote bags</button>
+          <button class="filter" data-filter="sticker" role="tab" aria-selected="false">Stickers</button>
+          <button class="filter" data-filter="cup" role="tab" aria-selected="false">Cups</button>
+        </div>
+      </div>
+      <div class="grid" id="product-grid"></div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="about-card">
+        <div class="about-portrait" aria-hidden="true">
+          <span>G</span>
+        </div>
+        <div>
+          <p class="eyebrow">About the curator</p>
+          <h2>Chosen slowly, on purpose.</h2>
+          <p>Gua began as a habit of collecting the prettiest tote, the sticker that made a laptop feel like home, and the mug that made mornings better. Every piece here is picked for its colour, its quality and the small studio that made it.</p>
+          <p>The palette is simple: the blue of a clear sky and the purple of a lavender field. Calm, bright and easy to live with.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <h2>Say hello</h2>
+      <p>Questions about an item, wholesale, or a maker you think belongs here? Send a note.</p>
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="contact-form">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <label class="full">Message<textarea name="message" rows="4" required></textarea></label>
+        <button type="submit" class="btn btn-primary full">Send message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Gua · Curated totes, stickers &amp; cups</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
