@@ -296,3 +296,20 @@ a { color: inherit; }
 @media (max-width: 520px) {
   .address-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Email order */
+.form-hint { color: var(--muted); font-size: .85rem; text-align: center; }
+.form-hint a, .order-sent a { color: var(--lavender-deep); font-weight: 500; }
+.order-form[hidden], .order-sent[hidden] { display: none; }
+.order-sent {
+  background: var(--white); border-radius: var(--radius); padding: 2rem; box-shadow: var(--shadow);
+  display: grid; gap: .8rem;
+}
+.order-sent h3 { font-size: 1.6rem; color: var(--lavender-deep); }
+.order-sent p { color: var(--muted); }
+.order-sent textarea {
+  font: 400 .9rem/1.5 ui-monospace, Menlo, monospace; padding: .9rem; width: 100%;
+  border: 1.5px solid #DCD3EC; border-radius: 12px; background: #FBF9FE; resize: vertical;
+}
+.order-sent-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.bag-total[hidden], .bag-empty[hidden] { display: none; }

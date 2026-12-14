@@ -1,3 +1,6 @@
+// Where orders are emailed. Change this to the shop's address.
+const SHOP_EMAIL = "orders@example.com";
+
 const SKY = "#87CEEB";
 const LAV = "#B497D6";
 const LAV_DEEP = "#5B4B8A";
@@ -180,13 +183,87 @@ orderForm.querySelector('button[type="submit"]').addEventListener("click", (e) =
   }
 });
 
-orderForm.addEventListener("submit", (e) => {
-  if (Object.keys(bag).length === 0) {
-    e.preventDefault();
-    return;
+document.querySelectorAll(".shop-email").forEach((a) => {
+  a.href = `mailto:${SHOP_EMAIL}`;
+  a.textContent = SHOP_EMAIL;
+});
+
+function orderText(data) {
+  const lines = bagLines();
+  const total = lines.reduce((n, l) => n + l.qty * l.p.price, 0);
+  const get = (k) => (data.get(k) || "").toString().trim();
+  const out = [
+    "Hello Gua! I'd like to place this order:",
+    "",
+    ...lines.map((l) => `- ${l.qty} x ${l.p.name} ($${l.p.price} each) = $${l.qty * l.p.price}`),
+    `Subtotal: $${total}`,
+    "",
+    `Name: ${get("first-name")} ${get("last-name")}`,
+    `Email: ${get("email")}`,
+  ];
+  if (get("phone")) out.push(`Phone: ${get("phone")}`);
+  out.push(`Delivery: ${get("delivery")}`);
+  if (get("delivery") === "Shipping") {
+    out.push(
+      "Address:",
+      `  ${get("address-1")}${get("address-2") ? ", " + get("address-2") : ""}`,
+      `  ${get("city")}, ${get("state")} ${get("postal-code")}`,
+      `  ${get("country")}`
+    );
   }
+  if (get("notes")) out.push("", `Notes: ${get("notes")}`);
+  if (get("newsletter")) out.push("", "Please email me when new pieces arrive.");
+  return out.join("\n");
+}
+
+const orderSent = document.getElementById("order-sent");
+const orderCopy = document.getElementById("order-copy");
+
+orderForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (Object.keys(bag).length === 0) return;
   renderBag();
-  try { localStorage.removeItem(BAG_KEY); } catch (_) {}
+  const data = new FormData(orderForm);
+  const body = orderText(data);
+  const name = `${data.get("first-name")} ${data.get("last-name")}`.trim();
+  const subject = `New order from ${name}`;
+
+  // Keep a copy in Netlify Forms (works once the site is on Netlify).
+  fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(data).toString(),
+  }).catch(() => {});
+
+  window.location.href =
+    `mailto:${SHOP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+  orderCopy.value = `To: ${SHOP_EMAIL}\nSubject: ${subject}\n\n${body}`;
+  orderForm.hidden = true;
+  orderSent.hidden = false;
+  orderSent.scrollIntoView({ behavior: "smooth", block: "center" });
+  bag = {};
+  saveBag();
+  renderBag();
+});
+
+document.getElementById("copy-order").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(orderCopy.value);
+  } catch (_) {
+    orderCopy.select();
+    document.execCommand("copy");
+  }
+  showToast("Order copied ✿");
+});
+
+document.getElementById("new-order").addEventListener("click", () => {
+  orderForm.reset();
+  addressFields.hidden = false;
+  addressFields.querySelectorAll("input[data-required]").forEach((i) => (i.required = true));
+  orderSent.hidden = true;
+  orderForm.hidden = false;
+  document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();

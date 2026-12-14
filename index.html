@@ -83,7 +83,7 @@
           <div class="bag-total" id="bag-total-row">
             <span>Subtotal</span><strong id="bag-total">$0</strong>
           </div>
-          <p class="bag-note">Shipping is added when we confirm your order. We'll email you a secure payment link.</p>
+          <p class="bag-note">No payment online. Your order is sent to us by email, and we'll reply to confirm the total, shipping and when it's ready.</p>
         </aside>
 
         <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="contact-form order-form" id="order-form">
@@ -116,8 +116,19 @@
           <label class="full">Order notes (optional)<textarea name="notes" rows="3" placeholder="Gift message, special requests…"></textarea></label>
           <label class="full check"><input type="checkbox" name="newsletter" value="yes" /> Email me when new pieces arrive</label>
           <p class="form-error full" id="order-error" role="alert"></p>
-          <button type="submit" class="btn btn-primary full">Place order</button>
+          <button type="submit" class="btn btn-primary full">Send order by email</button>
+          <p class="form-hint full">This opens your email app with your order filled in. Just press send. Prefer to write it yourself? Email us at <a class="shop-email" href="#"></a>.</p>
         </form>
+        <div class="order-sent" id="order-sent" hidden>
+          <h3>Almost done ✿</h3>
+          <p>Your email app should have opened with your order. Press <strong>send</strong> there to finish.</p>
+          <p>Didn't open? Copy your order below and email it to <a class="shop-email" href="#"></a>.</p>
+          <textarea id="order-copy" rows="8" readonly></textarea>
+          <div class="order-sent-actions">
+            <button type="button" class="btn btn-primary" id="copy-order">Copy order</button>
+            <button type="button" class="btn btn-ghost" id="new-order">Start a new order</button>
+          </div>
+        </div>
       </div>
     </section>
 
