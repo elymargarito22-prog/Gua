@@ -19,6 +19,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#shop">Shop</a>
+      <a href="#custom">Custom orders</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -64,6 +65,46 @@
         </div>
       </div>
       <div class="grid" id="product-grid"></div>
+    </section>
+
+    <section id="custom" class="custom">
+      <div class="custom-intro">
+        <p class="eyebrow">Custom orders</p>
+        <h2>Make it yours.</h2>
+        <p>Want your own design on a tote, a set of stickers for your brand, or matching cups for an event? Tell us what you have in mind and we'll reply with a quote within 2 business days.</p>
+        <ol class="steps">
+          <li><span>1</span><div><strong>Send your idea</strong>Pick a product, colours and quantity, and attach artwork if you have it.</div></li>
+          <li><span>2</span><div><strong>Get a quote and mock-up</strong>We'll send pricing and a preview of your design.</div></li>
+          <li><span>3</span><div><strong>Approve and receive</strong>Once you approve, we make it and ship it to you.</div></li>
+        </ol>
+      </div>
+      <form name="custom-order" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/thanks.html" class="contact-form custom-form">
+        <input type="hidden" name="form-name" value="custom-order" />
+        <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+        <fieldset class="full product-pick">
+          <legend>Product</legend>
+          <label class="chip"><input type="radio" name="product" value="Tote bag" required checked /><span>Tote bag</span></label>
+          <label class="chip"><input type="radio" name="product" value="Stickers" /><span>Stickers</span></label>
+          <label class="chip"><input type="radio" name="product" value="Cups" /><span>Cups</span></label>
+          <label class="chip"><input type="radio" name="product" value="Mixed set" /><span>Mixed set</span></label>
+        </fieldset>
+        <label>Quantity<input type="number" name="quantity" min="1" value="10" required /></label>
+        <label>Colours
+          <select name="colours">
+            <option>Sky blue</option>
+            <option>Lavender</option>
+            <option>Sky blue + lavender</option>
+            <option>Other (describe below)</option>
+          </select>
+        </label>
+        <label>Needed by<input type="date" name="needed-by" /></label>
+        <label>Budget (optional)<input type="text" name="budget" placeholder="e.g. $200" /></label>
+        <label class="full">Describe your design<textarea name="details" rows="4" placeholder="Text, artwork, size, occasion…" required></textarea></label>
+        <label class="full">Artwork or reference (optional)<input type="file" name="artwork" accept="image/*,.pdf" /></label>
+        <label>Name<input type="text" name="name" required /></label>
+        <label>Email<input type="email" name="email" required /></label>
+        <button type="submit" class="btn btn-primary full">Request a quote</button>
+      </form>
     </section>
 
     <section id="about" class="about">
