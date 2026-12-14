@@ -199,7 +199,7 @@ a { color: inherit; }
 }
 @media (max-width: 520px) {
   .contact-form { grid-template-columns: minmax(0, 1fr); padding: 1.25rem; }
-  .nav a:not(:last-child) { display: none; }
+  .nav a:not(:last-child):not(.bag-link) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -237,3 +237,62 @@ a { color: inherit; }
 .chip input:focus-visible + span { box-shadow: 0 0 0 3px var(--sky-light); }
 .custom-form input, .custom-form select, .custom-form textarea { width: 100%; min-width: 0; }
 @media (max-width: 900px) { .custom { grid-template-columns: minmax(0, 1fr); } }
+
+/* Bag + checkout */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bag-link { display: inline-flex; align-items: center; gap: .4rem; }
+.bag-count {
+  min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; display: inline-grid; place-items: center;
+  background: var(--lavender-deep); color: var(--white); font-size: .75rem; font-weight: 600;
+}
+.bag-count.bump { animation: bump .35s ease; }
+@keyframes bump { 50% { transform: scale(1.3); } }
+
+.checkout { max-width: 1200px; margin: 0 auto; padding: 4rem clamp(1.25rem, 5vw, 4rem); }
+.checkout .section-head h2 { margin: 0; }
+.checkout-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 2rem; align-items: start; }
+
+.bag-panel {
+  background: var(--white); border-radius: var(--radius); padding: 1.75rem; box-shadow: var(--shadow);
+  position: sticky; top: 90px;
+}
+.bag-panel h3, .form-title { font-size: 1.35rem; margin-bottom: .25rem; }
+.bag-items { list-style: none; display: grid; gap: .9rem; margin: 1rem 0; }
+.bag-item { display: grid; grid-template-columns: 52px 1fr auto; gap: .8rem; align-items: center; }
+.bag-thumb { width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; }
+.bag-thumb svg { width: 70%; height: auto; }
+.bag-item strong { display: block; font-size: .95rem; }
+.bag-item small { color: var(--muted); }
+.qty { display: inline-flex; align-items: center; gap: .35rem; margin-top: .25rem; }
+.qty button {
+  width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--lavender); background: var(--white);
+  color: var(--lavender-deep); cursor: pointer; font-weight: 600; line-height: 1;
+}
+.qty button:hover { background: var(--lavender-light); }
+.qty span { min-width: 1.5rem; text-align: center; font-weight: 600; }
+.qty .remove { width: auto; height: auto; border: none; border-radius: 0; background: none; color: var(--muted); cursor: pointer; font-size: .82rem; font-weight: 400; text-decoration: underline; margin-left: .35rem; }
+.qty .remove:hover { background: none; color: var(--lavender-deep); }
+.bag-item small { display: block; }
+.line-price { font-weight: 600; color: var(--lavender-deep); text-align: right; }
+.bag-empty { color: var(--muted); margin: 1rem 0; }
+.bag-total { display: flex; justify-content: space-between; padding-top: 1rem; border-top: 1.5px dashed #DCD3EC; font-size: 1.1rem; }
+.bag-total strong { color: var(--lavender-deep); }
+.bag-note { color: var(--muted); font-size: .85rem; margin-top: .75rem; }
+
+.order-form { max-width: none; margin: 0; }
+.order-form .form-title:not(:first-of-type) { margin-top: .75rem; }
+.order-form input { width: 100%; min-width: 0; }
+.address-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.address-fields[hidden] { display: none; }
+.check { flex-direction: row !important; align-items: center; gap: .6rem !important; font-weight: 400 !important; color: var(--muted); }
+.check input { width: 18px !important; height: 18px; accent-color: var(--lavender-deep); }
+.form-error { color: #B03A5B; font-size: .9rem; min-height: 0; }
+.form-error:empty { display: none; }
+
+@media (max-width: 900px) {
+  .checkout-grid { grid-template-columns: minmax(0, 1fr); }
+  .bag-panel { position: static; }
+}
+@media (max-width: 520px) {
+  .address-fields { grid-template-columns: minmax(0, 1fr); }
+}

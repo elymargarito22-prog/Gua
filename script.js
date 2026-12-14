@@ -73,14 +73,122 @@ document.querySelectorAll(".filter").forEach((btn) => {
 
 const toast = document.getElementById("toast");
 let toastTimer;
-grid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".add");
-  if (!btn) return;
-  toast.textContent = `${btn.dataset.name} added to your bag ✿`;
+function showToast(msg) {
+  toast.textContent = msg;
   toast.classList.add("show");
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+}
+
+// ---- Bag ----
+const BAG_KEY = "gua-bag";
+const byName = Object.fromEntries(products.map((p) => [p.name, p]));
+let bag = {};
+try {
+  bag = JSON.parse(localStorage.getItem(BAG_KEY)) || {};
+} catch (_) {
+  bag = {};
+}
+for (const name of Object.keys(bag)) if (!byName[name]) delete bag[name];
+
+const bagItems = document.getElementById("bag-items");
+const bagEmpty = document.getElementById("bag-empty");
+const bagTotal = document.getElementById("bag-total");
+const bagTotalRow = document.getElementById("bag-total-row");
+const bagCount = document.getElementById("bag-count");
+
+function saveBag() {
+  try { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (_) {}
+}
+
+function bagLines() {
+  return Object.entries(bag).map(([name, qty]) => ({ p: byName[name], qty }));
+}
+
+function renderBag() {
+  const lines = bagLines();
+  const count = lines.reduce((n, l) => n + l.qty, 0);
+  const total = lines.reduce((n, l) => n + l.qty * l.p.price, 0);
+  bagCount.textContent = count;
+  bagEmpty.hidden = lines.length > 0;
+  bagTotalRow.hidden = lines.length === 0;
+  bagTotal.textContent = `$${total}`;
+  bagItems.innerHTML = lines.map(({ p, qty }) => `
+    <li class="bag-item">
+      <div class="bag-thumb" style="background:${p.bg}">${art[p.type](p.a, p.b, p.glyph)}</div>
+      <div>
+        <strong>${p.name}</strong>
+        <small>$${p.price} each</small>
+        <div class="qty">
+          <button type="button" data-act="dec" data-name="${p.name}" aria-label="One fewer ${p.name}">−</button>
+          <span>${qty}</span>
+          <button type="button" data-act="inc" data-name="${p.name}" aria-label="One more ${p.name}">+</button>
+          <button type="button" class="remove" data-act="remove" data-name="${p.name}">Remove</button>
+        </div>
+      </div>
+      <span class="line-price">$${qty * p.price}</span>
+    </li>`).join("");
+  document.getElementById("order-items").value = lines.map((l) => `${l.qty} x ${l.p.name} ($${l.p.price})`).join("; ");
+  document.getElementById("order-subtotal").value = `$${total}`;
+}
+
+grid.addEventListener("click", (e) => {
+  const btn = e.target.closest(".add");
+  if (!btn) return;
+  const name = btn.dataset.name;
+  bag[name] = (bag[name] || 0) + 1;
+  saveBag();
+  renderBag();
+  bagCount.classList.remove("bump");
+  void bagCount.offsetWidth;
+  bagCount.classList.add("bump");
+  showToast(`${name} added to your bag ✿`);
+});
+
+bagItems.addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const name = btn.dataset.name;
+  if (btn.dataset.act === "inc") bag[name] += 1;
+  if (btn.dataset.act === "dec") bag[name] -= 1;
+  if (btn.dataset.act === "remove" || bag[name] <= 0) delete bag[name];
+  saveBag();
+  renderBag();
+});
+
+// ---- Customer details form ----
+const orderForm = document.getElementById("order-form");
+const addressFields = document.getElementById("address-fields");
+const orderError = document.getElementById("order-error");
+
+orderForm.querySelectorAll('input[name="delivery"]').forEach((r) =>
+  r.addEventListener("change", () => {
+    const ship = orderForm.delivery.value === "Shipping";
+    addressFields.hidden = !ship;
+    addressFields.querySelectorAll("input[required], input[data-required]").forEach((i) => {
+      i.dataset.required = "1";
+      i.required = ship;
+    });
+  })
+);
+
+orderForm.querySelector('button[type="submit"]').addEventListener("click", (e) => {
+  orderError.textContent = "";
+  if (Object.keys(bag).length === 0) {
+    e.preventDefault();
+    orderError.textContent = "Your bag is empty. Add something from the collection first.";
+  }
+});
+
+orderForm.addEventListener("submit", (e) => {
+  if (Object.keys(bag).length === 0) {
+    e.preventDefault();
+    return;
+  }
+  renderBag();
+  try { localStorage.removeItem(BAG_KEY); } catch (_) {}
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
 render();
+renderBag();

@@ -19,6 +19,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#shop">Shop</a>
+      <a href="#checkout" class="bag-link">Your bag <span class="bag-count" id="bag-count">0</span></a>
       <a href="#custom">Custom orders</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -65,6 +66,59 @@
         </div>
       </div>
       <div class="grid" id="product-grid"></div>
+    </section>
+
+    <section id="checkout" class="checkout">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Place your order</p>
+          <h2>Your bag &amp; details</h2>
+        </div>
+      </div>
+      <div class="checkout-grid">
+        <aside class="bag-panel" aria-labelledby="bag-title">
+          <h3 id="bag-title">Your bag</h3>
+          <ul class="bag-items" id="bag-items"></ul>
+          <p class="bag-empty" id="bag-empty">Your bag is empty. <a href="#shop">Browse the collection</a> and tap "Add to bag".</p>
+          <div class="bag-total" id="bag-total-row">
+            <span>Subtotal</span><strong id="bag-total">$0</strong>
+          </div>
+          <p class="bag-note">Shipping is added when we confirm your order. We'll email you a secure payment link.</p>
+        </aside>
+
+        <form name="order" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" class="contact-form order-form" id="order-form">
+          <input type="hidden" name="form-name" value="order" />
+          <input type="hidden" name="order-items" id="order-items" />
+          <input type="hidden" name="order-subtotal" id="order-subtotal" />
+          <p class="hidden"><label>Leave this empty: <input name="bot-field" /></label></p>
+
+          <h3 class="full form-title">Contact information</h3>
+          <label>First name<input type="text" name="first-name" autocomplete="given-name" required /></label>
+          <label>Last name<input type="text" name="last-name" autocomplete="family-name" required /></label>
+          <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          <label>Phone (optional)<input type="tel" name="phone" autocomplete="tel" /></label>
+
+          <h3 class="full form-title">Delivery</h3>
+          <fieldset class="full product-pick">
+            <legend class="sr-only">Delivery method</legend>
+            <label class="chip"><input type="radio" name="delivery" value="Shipping" checked /><span>Ship to me</span></label>
+            <label class="chip"><input type="radio" name="delivery" value="Local pickup" /><span>Local pickup</span></label>
+          </fieldset>
+          <div class="full address-fields" id="address-fields">
+            <label class="full">Street address<input type="text" name="address-1" autocomplete="address-line1" required /></label>
+            <label class="full">Apartment, suite, etc. (optional)<input type="text" name="address-2" autocomplete="address-line2" /></label>
+            <label>City<input type="text" name="city" autocomplete="address-level2" required /></label>
+            <label>State / Province<input type="text" name="state" autocomplete="address-level1" required /></label>
+            <label>ZIP / Postal code<input type="text" name="postal-code" autocomplete="postal-code" required /></label>
+            <label>Country<input type="text" name="country" autocomplete="country-name" value="United States" required /></label>
+          </div>
+
+          <label class="full">Order notes (optional)<textarea name="notes" rows="3" placeholder="Gift message, special requests…"></textarea></label>
+          <label class="full check"><input type="checkbox" name="newsletter" value="yes" /> Email me when new pieces arrive</label>
+          <p class="form-error full" id="order-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary full">Place order</button>
+        </form>
+      </div>
     </section>
 
     <section id="custom" class="custom">
